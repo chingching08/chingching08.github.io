@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elegant Gallery</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Elegant fade animations */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeSwap {
+      0% { opacity: 0; transform: scale(0.97); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .fade-up { animation: fadeInUp 1s ease-in-out; }
+    .fade-swap { animation: fadeSwap 0.4s ease-in-out; }
+    .hidden { display: none; }
+    iframe { display: none; } /* hide YouTube player visually */
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col items-center justify-start p-6 text-center text-gray-800 
+bg-gradient-to-br from-rose-100 via-pink-50 to-indigo-100">
+
+  <!-- Title -->
+  <h1 class="text-4xl md:text-5xl font-serif font-semibold mb-4 text-gray-900 fade-up tracking-wide">
+    💞 Our Memories
+  </h1>
+  <p class="text-gray-600 mb-8 fade-up">Captured moments, forever in our hearts</p>
+
+  <!-- Filter Buttons -->
+  <div class="flex flex-wrap gap-3 mb-8 justify-center fade-up">
+    <button class="filter-btn bg-gradient-to-r from-indigo-400 to-indigo-600 hover:from-indigo-500 hover:to-indigo-700 text-white px-5 py-2 rounded-full shadow-lg transition-all" data-category="all">All</button>
+    <button class="filter-btn bg-gradient-to-r from-rose-400 to-rose-600 hover:from-rose-500 hover:to-rose-700 text-white px-5 py-2 rounded-full shadow-lg transition-all" data-category="photobooth">Photobooth</button>
+    <button class="filter-btn bg-gradient-to-r from-amber-400 to-amber-600 hover:from-amber-500 hover:to-amber-700 text-white px-5 py-2 rounded-full shadow-lg transition-all" data-category="date">Date</button>
+    <button class="filter-btn bg-gradient-to-r from-emerald-400 to-emerald-600 hover:from-emerald-500 hover:to-emerald-700 text-white px-5 py-2 rounded-full shadow-lg transition-all" data-category="sm">SM</button>
+    <button class="filter-btn bg-gradient-to-r from-purple-400 to-purple-600 hover:from-purple-500 hover:to-purple-700 text-white px-5 py-2 rounded-full shadow-lg transition-all" data-category="together">Together</button>
+  </div>
+
+  <!-- Gallery -->
+  <div id="gallery" class="grid grid-cols-2 md:grid-cols-3 gap-5 w-full max-w-5xl fade-up">
+    <!-- Photobooth -->
+    <img src="photobooth.png" alt="Photobooth" class="gallery-item rounded-3xl shadow-lg hover:scale-105 hover:shadow-xl transition-transform duration-300 cursor-pointer photobooth" data-caption="Photobooth">
+    <img src="photobooth1.png" alt="Photobooth" class="gallery-item rounded-3xl shadow-lg hover:scale-105 hover:shadow-xl transition-transform duration-300 cursor-pointer photobooth" data-caption="Photobooth">
+    <img src="photobooth2.jpg" alt="Photobooth" class="gallery-item rounded-3xl shadow-lg hover:scale-105 hover:shadow-xl transition-transform duration-300 cursor-pointer photobooth" data-caption="Photobooth">
+    <img src="photobooth3.jpeg" alt="Photobooth" class="gallery-item rounded-3xl shadow-lg hover:scale-105 hover:shadow-xl transition-transform duration-300 cursor-pointer photobooth" data-caption="Photobooth">
+
+    <!-- Date -->
+    <img src="date.jpeg" alt="Date" class="gallery-item rounded-3xl shadow-lg hover:scale-105 hover:shadow-xl transition-transform duration-300 cursor-pointer date" data-caption="Date">
+    <img src="date" alt="Date" class="gallery-item rounded-3xl shadow-lg hover:scale-105 hover:shadow-xl transition-transform duration-300 cursor-pointer date" data-caption="Date">
+
+    <!-- SM -->
+    <img src="sm.jpeg" alt="SM" class="gallery-item rounded-3xl shadow-lg hover:scale-105 hover:shadow-xl transition-transform duration-300 cursor-pointer sm" data-caption="SM">
+    <img src="sm1.jpeg" alt="SM" class="gallery-item rounded-3xl shadow-lg hover:scale-105 hover:shadow-xl transition-transform duration-300 cursor-pointer sm" data-caption="SM">
+    <img src="sm2.jpeg" alt="SM" class="gallery-item rounded-3xl shadow-lg hover:scale-105 hover:shadow-xl transition-transform duration-300 cursor-pointer sm" data-caption="SM">
+
+    <!-- Together -->
+    <img src="together.jpg" alt="Together" class="gallery-item rounded-3xl shadow-lg hover:scale-105 hover:shadow-xl transition-transform duration-300 cursor-pointer together" data-caption="Together">
+    <img src="together1.jpg" alt="Together" class="gallery-item rounded-3xl shadow-lg hover:scale-105 hover:shadow-xl transition-transform duration-300 cursor-pointer together" data-caption="Together">
+     <img src="together2.jpeg" alt="Together" class="gallery-item rounded-3xl shadow-lg hover:scale-105 hover:shadow-xl transition-transform duration-300 cursor-pointer together" data-caption="Together">
+  </div>
+
+  <!-- Modal -->
+  <div id="imageModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm hidden justify-center items-center z-50">
+    <div class="relative flex flex-col items-center fade-up">
+      <div class="flex items-center">
+        <button id="prevBtn" class="text-white text-4xl font-bold hover:scale-125 transition-transform mx-3">&lt;</button>
+        <img id="modalImage" src="" alt="Preview" class="rounded-3xl shadow-2xl max-h-[80vh] mx-auto fade-swap">
+        <button id="nextBtn" class="text-white text-4xl font-bold hover:scale-125 transition-transform mx-3">&gt;</button>
+      </div>
+      <p id="modalCaption" class="text-white text-lg mt-4 font-medium font-serif italic"></p>
+      <button id="closeModal" class="absolute top-3 right-3 bg-white/80 hover:bg-white text-gray-800 rounded-full px-3 py-1 font-bold text-lg">&times;</button>
+    </div>
+  </div>
+
+  <!-- Hidden YouTube player for background music -->
+  <iframe width="0" height="0"
+    src="https://www.youtube.com/embed/4oWZkl7X6uY?autoplay=1&loop=1&playlist=4oWZkl7X6uY"
+    allow="autoplay"
+    title="Superpower by Daniel Caesar">
+  </iframe>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const items = Array.from(document.querySelectorAll('.gallery-item'));
+    const modal = document.getElementById('imageModal');
+    const modalImage = document.getElementById('modalImage');
+    const modalCaption = document.getElementById('modalCaption');
+    const closeModal = document.getElementById('closeModal');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    let currentIndex = 0;
+
+    // Filter buttons
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const category = btn.getAttribute('data-category');
+        items.forEach(item => {
+          item.classList.toggle('hidden', category !== 'all' && !item.classList.contains(category));
+        });
+      });
+    });
+
+    // Open modal
+    items.forEach((item, index) => {
+      item.addEventListener('click', () => {
+        currentIndex = index;
+        showImage(currentIndex);
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+    });
+
+    // Show image with fade effect
+    function showImage(index) {
+      if (index < 0) index = items.length - 1;
+      if (index >= items.length) index = 0;
+      modalImage.classList.remove('fade-swap');
+      void modalImage.offsetWidth; // trigger reflow
+      modalImage.classList.add('fade-swap');
+      modalImage.src = items[index].src;
+      modalCaption.textContent = items[index].dataset.caption || '';
+      currentIndex = index;
+    }
+
+    // Navigation
+    prevBtn.addEventListener('click', () => showImage(currentIndex - 1));
+    nextBtn.addEventListener('click', () => showImage(currentIndex + 1));
+
+    // Keyboard controls
+    document.addEventListener('keydown', e => {
+      if (!modal.classList.contains('hidden')) {
+        if (e.key === 'ArrowLeft') showImage(currentIndex - 1);
+        if (e.key === 'ArrowRight') showImage(currentIndex + 1);
+        if (e.key === 'Escape') closeModalFunc();
+      }
+    });
+
+    // Close modal
+    closeModal.addEventListener('click', closeModalFunc);
+    modal.addEventListener('click', e => {
+      if (e.target === modal) closeModalFunc();
+    });
+
+    function closeModalFunc() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+  </script>
+
+</body>
+</html>
